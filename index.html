@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>호그와트 결과</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0b1020;
+    color:white;
+    text-align:center;
+    font-size:1.5rem;
+    line-height:2;
+}
+
+.magic{
+    color:gold;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div>
+호그와트가 당신을 선택했습니다…<br><br>
+
+당신이 속할 기숙사는
+<span class="magic" id="house">--</span>,<br>
+
+당신의 영혼을 수호하는 패트로누스는
+<span class="magic" id="patronus">--</span>.<br>
+
+그리고 마법 점수는
+<span class="magic" id="score">--</span>점입니다.
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+document.getElementById("house").textContent =
+params.get("house") || "--";
+
+document.getElementById("patronus").textContent =
+params.get("patronus") || "--";
+
+document.getElementById("score").textContent =
+params.get("score") || "--";
+</script>
+
+</body>
+</html>
